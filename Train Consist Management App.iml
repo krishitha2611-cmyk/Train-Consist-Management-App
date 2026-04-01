@@ -1,20 +1,18 @@
-// Import required packages
 import java.util.*;
+import java.util.stream.Collectors;
 
 // ----------------------------------
-// Bogie Class (Custom Object)
+// Bogie Class (same as UC7)
 // ----------------------------------
 class Bogie {
     String name;
     int capacity;
 
-    // Constructor
     Bogie(String name, int capacity) {
         this.name = name;
         this.capacity = capacity;
     }
 
-    // Display method
     @Override
     public String toString() {
         return name + " - Capacity: " + capacity;
@@ -24,31 +22,35 @@ class Bogie {
 // ----------------------------------
 // Main Application
 // ----------------------------------
-public class TrainAppUC7 {
+public class TrainAppUC8 {
 
     public static void main(String[] args) {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // Create List to store Bogie objects
+        // Create bogie list (reuse UC7 data)
         List<Bogie> bogies = new ArrayList<>();
 
-        // Add passenger bogies
         bogies.add(new Bogie("Sleeper", 72));
         bogies.add(new Bogie("AC Chair", 56));
         bogies.add(new Bogie("First Class", 24));
 
         // ----------------------------------
-        // Sort using Comparator (by capacity)
+        // STREAM FILTERING
+        // Condition: capacity > 60
         // ----------------------------------
-        bogies.sort(Comparator.comparingInt(b -> b.capacity));
+        List<Bogie> filteredBogies =
+                bogies.stream()
+                       .filter(b -> b.capacity > 60)
+                       .collect(Collectors.toList());
 
-        // Display sorted bogies
-        System.out.println("\nBogies Sorted by Capacity:");
+        // Display original list
+        System.out.println("\nAll Bogies:");
+        bogies.forEach(System.out::println);
 
-        for (Bogie b : bogies) {
-            System.out.println(b);
-        }
+        // Display filtered list
+        System.out.println("\nFiltered Bogies (Capacity > 60):");
+        filteredBogies.forEach(System.out::println);
 
         System.out.println("\nProgram continues...");
     }

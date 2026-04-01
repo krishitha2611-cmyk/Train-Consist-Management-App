@@ -1,48 +1,36 @@
-// Import required package
-import java.util.LinkedList;
+// Import required packages
+import java.util.LinkedHashSet;
+import java.util.Set;
 
-public class TrainAppUC4 {
+public class TrainAppUC5 {
 
-    // Main method - program entry point
+    // Main method - entry point
     public static void main(String[] args) {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // Create LinkedList for train consist
-        LinkedList<String> trainConsist = new LinkedList<>();
+        // Create LinkedHashSet for train formation
+        Set<String> trainFormation = new LinkedHashSet<>();
 
-        // --------------------------------
+        // -----------------------------------
         // Add bogies to train
-        // --------------------------------
-        trainConsist.add("Engine");
-        trainConsist.add("Sleeper");
-        trainConsist.add("AC");
-        trainConsist.add("Cargo");
-        trainConsist.add("Guard");
+        // -----------------------------------
+        trainFormation.add("Engine");
+        trainFormation.add("Sleeper");
+        trainFormation.add("Cargo");
+        trainFormation.add("Guard");
 
-        System.out.println("\nInitial Train Consist:");
-        System.out.println(trainConsist);
+        // Attempt to add duplicate bogie
+        trainFormation.add("Sleeper"); // duplicate (ignored)
 
-        // --------------------------------
-        // Insert Pantry Car at position 2
-        // (index starts from 0)
-        // --------------------------------
-        trainConsist.add(2, "Pantry Car");
+        // -----------------------------------
+        // Display final train formation
+        // -----------------------------------
+        System.out.println("\nFinal Train Formation:");
+        System.out.println(trainFormation);
 
-        System.out.println("\nAfter adding Pantry Car:");
-        System.out.println(trainConsist);
-
-        // --------------------------------
-        // Remove first and last bogie
-        // --------------------------------
-        trainConsist.removeFirst();
-        trainConsist.removeLast();
-
-        // --------------------------------
-        // Final train consist
-        // --------------------------------
-        System.out.println("\nFinal Ordered Train Consist:");
-        System.out.println(trainConsist);
+        System.out.println("\nDuplicates are not allowed.");
+        System.out.println("Insertion order is preserved.");
 
         System.out.println("\nProgram continues...");
     }

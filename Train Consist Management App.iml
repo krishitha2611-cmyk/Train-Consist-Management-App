@@ -1,49 +1,31 @@
 // Import required packages
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
-public class TrainAppUC2 {
+public class TrainAppUC3 {
 
-    // Main method - program entry point
+    // Main method - entry point
     public static void main(String[] args) {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // Create ArrayList for passenger bogies
-        List<String> passengerBogies = new ArrayList<>();
+        // Create HashSet to store unique bogie IDs
+        Set<String> bogieIDs = new HashSet<>();
 
-        // -----------------------------
-        // ADD bogies (Create Operation)
-        // -----------------------------
-        passengerBogies.add("Sleeper");
-        passengerBogies.add("AC Chair");
-        passengerBogies.add("First Class");
+        // -----------------------------------
+        // Add bogie IDs (including duplicates)
+        // -----------------------------------
+        bogieIDs.add("BG101");
+        bogieIDs.add("BG102");
+        bogieIDs.add("BG103");
+        bogieIDs.add("BG101"); // duplicate
+        bogieIDs.add("BG102"); // duplicate
 
-        System.out.println("\nPassenger Bogies after addition:");
-        System.out.println(passengerBogies);
+        // Display unique bogie IDs
+        System.out.println("\nUnique Bogie IDs in Train:");
+        System.out.println(bogieIDs);
 
-        // -----------------------------
-        // REMOVE bogie (Delete Operation)
-        // -----------------------------
-        passengerBogies.remove("AC Chair");
-
-        System.out.println("\nAfter removing AC Chair:");
-        System.out.println(passengerBogies);
-
-        // -----------------------------
-        // CHECK existence (Read Operation)
-        // -----------------------------
-        if (passengerBogies.contains("Sleeper")) {
-            System.out.println("\nSleeper bogie exists in the train.");
-        } else {
-            System.out.println("\nSleeper bogie not found.");
-        }
-
-        // -----------------------------
-        // FINAL STATE
-        // -----------------------------
-        System.out.println("\nFinal Passenger Bogie List:");
-        System.out.println(passengerBogies);
+        System.out.println("\nDuplicates are automatically ignored.");
 
         System.out.println("\nProgram continues...");
     }

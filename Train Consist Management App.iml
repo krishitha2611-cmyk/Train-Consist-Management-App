@@ -1,36 +1,36 @@
 // Import required packages
-import java.util.LinkedHashSet;
-import java.util.Set;
+import java.util.HashMap;
+import java.util.Map;
 
-public class TrainAppUC5 {
+public class TrainAppUC6 {
 
-    // Main method - entry point
+    // Main method - program entry point
     public static void main(String[] args) {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // Create LinkedHashSet for train formation
-        Set<String> trainFormation = new LinkedHashSet<>();
+        // -----------------------------------
+        // Create HashMap (Bogie -> Capacity)
+        // -----------------------------------
+        Map<String, Integer> bogieCapacity = new HashMap<>();
+
+        // Add bogie capacities using put()
+        bogieCapacity.put("Sleeper", 72);
+        bogieCapacity.put("AC Chair", 60);
+        bogieCapacity.put("First Class", 24);
 
         // -----------------------------------
-        // Add bogies to train
+        // Display Bogie Capacity Details
         // -----------------------------------
-        trainFormation.add("Engine");
-        trainFormation.add("Sleeper");
-        trainFormation.add("Cargo");
-        trainFormation.add("Guard");
+        System.out.println("\nBogie Capacity Details:");
 
-        // Attempt to add duplicate bogie
-        trainFormation.add("Sleeper"); // duplicate (ignored)
-
-        // -----------------------------------
-        // Display final train formation
-        // -----------------------------------
-        System.out.println("\nFinal Train Formation:");
-        System.out.println(trainFormation);
-
-        System.out.println("\nDuplicates are not allowed.");
-        System.out.println("Insertion order is preserved.");
+        // Iterate using entrySet()
+        for (Map.Entry<String, Integer> entry : bogieCapacity.entrySet()) {
+            System.out.println(
+                "Bogie: " + entry.getKey() +
+                " | Capacity: " + entry.getValue()
+            );
+        }
 
         System.out.println("\nProgram continues...");
     }

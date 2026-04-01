@@ -2,25 +2,49 @@
 import java.util.ArrayList;
 import java.util.List;
 
-// Main class
-public class TrainApp {
+public class TrainAppUC2 {
 
-    // Entry point of Java program
+    // Main method - program entry point
     public static void main(String[] args) {
 
-        // Welcome Message
         System.out.println("=== Train Consist Management App ===");
 
-        // Initialize train consist using ArrayList
-        List<String> trainConsist = new ArrayList<>();
+        // Create ArrayList for passenger bogies
+        List<String> passengerBogies = new ArrayList<>();
 
-        // Display initialization message
-        System.out.println("Train consist initialized successfully.");
+        // -----------------------------
+        // ADD bogies (Create Operation)
+        // -----------------------------
+        passengerBogies.add("Sleeper");
+        passengerBogies.add("AC Chair");
+        passengerBogies.add("First Class");
 
-        // Display initial bogie count
-        System.out.println("Initial Bogie Count: " + trainConsist.size());
+        System.out.println("\nPassenger Bogies after addition:");
+        System.out.println(passengerBogies);
 
-        // Program continues
-        System.out.println("Application ready for next operations...");
+        // -----------------------------
+        // REMOVE bogie (Delete Operation)
+        // -----------------------------
+        passengerBogies.remove("AC Chair");
+
+        System.out.println("\nAfter removing AC Chair:");
+        System.out.println(passengerBogies);
+
+        // -----------------------------
+        // CHECK existence (Read Operation)
+        // -----------------------------
+        if (passengerBogies.contains("Sleeper")) {
+            System.out.println("\nSleeper bogie exists in the train.");
+        } else {
+            System.out.println("\nSleeper bogie not found.");
+        }
+
+        // -----------------------------
+        // FINAL STATE
+        // -----------------------------
+        System.out.println("\nFinal Passenger Bogie List:");
+        System.out.println(passengerBogies);
+
+        System.out.println("\nProgram continues...");
     }
 }

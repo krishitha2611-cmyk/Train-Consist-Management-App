@@ -1,11 +1,26 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<module type="JAVA_MODULE" version="4">
-  <component name="NewModuleRootManager" inherit-compiler-output="true">
-    <exclude-output />
-    <content url="file://$MODULE_DIR$">
-      <sourceFolder url="file://$MODULE_DIR$/src" isTestSource="false" />
-    </content>
-    <orderEntry type="inheritedJdk" />
-    <orderEntry type="sourceFolder" forTests="false" />
-  </component>
-</module>
+// Import required packages
+import java.util.ArrayList;
+import java.util.List;
+
+// Main class
+public class TrainApp {
+
+    // Entry point of Java program
+    public static void main(String[] args) {
+
+        // Welcome Message
+        System.out.println("=== Train Consist Management App ===");
+
+        // Initialize train consist using ArrayList
+        List<String> trainConsist = new ArrayList<>();
+
+        // Display initialization message
+        System.out.println("Train consist initialized successfully.");
+
+        // Display initial bogie count
+        System.out.println("Initial Bogie Count: " + trainConsist.size());
+
+        // Program continues
+        System.out.println("Application ready for next operations...");
+    }
+}

@@ -1,22 +1,17 @@
 import java.util.*;
-import java.util.stream.Collectors;
 
 // Bogie class
 class Bogie {
     String name;
-    String type;
+    int capacity;
 
-    public Bogie(String name, String type) {
+    public Bogie(String name, int capacity) {
         this.name = name;
-        this.type = type;
+        this.capacity = capacity;
     }
 
-    public String getType() {
-        return type;
-    }
-
-    public String toString() {
-        return name;
+    public int getCapacity() {
+        return capacity;
     }
 }
 
@@ -24,23 +19,20 @@ class Bogie {
 public class Main {
     public static void main(String[] args) {
 
-        // Create list of bogies
+        // Create list of bogies with seat capacity
         List<Bogie> bogies = Arrays.asList(
-                new Bogie("B1", "Sleeper"),
-                new Bogie("B2", "AC Chair"),
-                new Bogie("B3", "Sleeper"),
-                new Bogie("B4", "First Class"),
-                new Bogie("B5", "AC Chair")
+                new Bogie("B1", 72),
+                new Bogie("B2", 50),
+                new Bogie("B3", 72),
+                new Bogie("B4", 30)
         );
 
-        // Grouping by type
-        Map<String, List<Bogie>> groupedBogies =
-                bogies.stream()
-                        .collect(Collectors.groupingBy(Bogie::getType));
+        // Calculate total seats using map + reduce
+        int totalSeats = bogies.stream()
+                .map(b -> b.getCapacity())   // extract capacity
+                .reduce(0, Integer::sum);   // sum all values
 
         // Print result
-        for (String type : groupedBogies.keySet()) {
-            System.out.println(type + " -> " + groupedBogies.get(type));
-        }
+        System.out.println("Total Seating Capacity: " + totalSeats);
     }
 }
